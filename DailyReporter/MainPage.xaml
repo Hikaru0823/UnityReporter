@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DailyReporter.MainPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor ="LightGrey">
+
+    <ScrollView>
+        <VerticalStackLayout x:Name="MainStack" Padding="16" Spacing="12">
+
+            <!-- ★ 自前ヘッダー -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                <!--<Image Source="unity_logo.png"
+                       WidthRequest="100"
+                       HeightRequest="80"
+                       Margin="0,0,0,0"
+                       VerticalOptions="Center"/>-->
+                <Label Text="Unity日報ジェネレータ"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Label Text="Unity プロジェクト" FontAttributes="Bold" />
+            <HorizontalStackLayout  Spacing="10">
+                <Entry x:Name="RepoPathEntry"
+                       HorizontalOptions="Fill"
+                       Placeholder="フォルダパス"
+                       WidthRequest="800"
+                       BackgroundColor="White"/>
+                <Button x:Name="RepoPathBtn"
+                        Text="参照"
+                        WidthRequest="80"
+                        Clicked="OnPickFolderClicked"
+                        CommandParameter="RepoPathEntry" />
+            </HorizontalStackLayout>
+
+            <Label Text="日報ベースフォルダ" FontAttributes="Bold" />
+            <HorizontalStackLayout Spacing="10">
+                <Entry x:Name="BaseDirEntry"
+                       Text="C:\Users\pikka\Documents\UnityDailyReports" 
+                       Placeholder="フォルダパス"
+                       WidthRequest="800"
+                       BackgroundColor="White"/>
+                <Button x:Name="BasePathBtn"
+                        Text="参照"
+                        WidthRequest="80"
+                        Clicked="OnPickFolderClicked"
+                        CommandParameter="BaseDirEntry" />
+            </HorizontalStackLayout>
+
+            <Label Text="Ollamaモデル選択" FontAttributes="Bold" />
+            <Picker x:Name="ModelPicker"
+                    HorizontalOptions="Start"
+                    WidthRequest="200"
+                    BackgroundColor="White"/>
+
+            <Button Text="日報を生成"
+                    Clicked="OnGenerateReportClicked"
+                    WidthRequest="300"/>
+
+            <Label x:Name="StatusLabel"
+                   Text=""
+                   TextColor="DarkSlateGrey" />
+            <HorizontalStackLayout Spacing="720">
+                <Label Text="生成された日報"
+                       VerticalOptions="End"
+                       FontAttributes="Bold"/>
+                <Button x:Name = "SaveButton"
+                        Text = "保存"
+                        WidthRequest = "80"
+                        HeightRequest = "50"
+                        BackgroundColor ="Blue"
+                        CornerRadius = "8"
+                        IsEnabled="False"
+                        Clicked="OnSaveButtonClicked"/>
+            </HorizontalStackLayout>
+            <Editor x:Name="ReportEditor"
+                    AutoSize="TextChanges"
+                    HeightRequest="300" 
+                    BackgroundColor="White"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
